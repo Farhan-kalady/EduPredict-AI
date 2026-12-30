@@ -1,0 +1,12 @@
+# Allow-list: everything is ignored unless named below.
+# Reports, proposals, tracker (personal details), datasets and third-party papers stay local.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+
+# To publish application code later, add for example: !/backend/  !/frontend/  !/ml/
+.env*
+__pycache__/
+*.aux
+*.log

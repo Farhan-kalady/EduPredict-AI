@@ -1,0 +1,14 @@
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.misc}
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  blk/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, draw, rounded corners=2pt, thick, align=center, fill=white, inner sep=3pt, font=\footnotesize},
+  ttl/.style={font=\footnotesize\bfseries},
+  cond/.style={blk, dashed},
+  arr/.style={->, thick},
+  darr/.style={->, thick, dashed},
+  band/.style={draw, rounded corners=4pt, fill=gray!8, inner sep=6pt},
+  dband/.style={draw, dashed, rounded corners=4pt, fill=gray!4, inner sep=6pt},
+  lbl/.style={font=\footnotesize\bfseries, anchor=north west},
+}

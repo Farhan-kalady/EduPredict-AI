@@ -1,0 +1,82 @@
+\documentclass[border=1pt]{standalone}
+\input{diagstyle}
+\begin{document}
+% Drawn at final print size (1:1), so the text prints at 8 pt.
+\begin{tikzpicture}[x=1mm,y=1mm]
+\tikzset{b/.style={blk, font=\fontsize{8}{9.4}\selectfont, text width=23.4mm, minimum height=11.5mm, inner sep=1.2pt},
+  c/.style={b, dashed}, t/.style={font=\fontsize{8.5}{10}\selectfont\bfseries, anchor=west},
+  n/.style={font=\fontsize{7.5}{8.6}\selectfont\itshape, align=center}}
+\def\xa{17}\def\xb{46}\def\xc{75}\def\xd{104}\def\xe{133}
+% ===== Offline training
+\node[t] at (1.5,9.5) {OFFLINE TRAINING (public research data)};
+\node[b] (oulad) at (\xa,0) {\textbf{OULAD}\\training dataset};
+\node[b] (pre) at (\xb,0) {Preprocessing, features, grouped split};
+\node[b] (mod) at (\xc,0) {Baseline, hybrid, forecasting training};
+\node[b] (eval) at (\xd,0) {Evaluation and ablation};
+\node[b] (store) at (\xe,0) {\textbf{Validated model store}\\models, pipelines};
+\node[c] (dktv) at (\xa,-17) {\textbf{Validated DKT}\\only if criteria met};
+\node[c] (dktt) at (\xb,-17) {\textbf{DKT training}\\and validation};
+\node[c, text width=52.4mm] (prog) at (89.5,-17) {\textbf{Public programming data:} CodeWorkout\\(ASSISTments: benchmark only)};
+% ===== Online inference
+\node[t] at (3.5,-30) {ONLINE INFERENCE (AI services)};
+\node[b] (cf) at (\xa,-44) {\textbf{Counterfactual AI} (DiCE)};
+\node[b] (xai) at (\xb,-44) {\textbf{Explainable AI}\\SHAP, IG};
+\node[b] (risk) at (\xc,-44) {\textbf{Risk prediction and forecasting}};
+\node[b] (sp) at (\xd,-44) {Saved preprocessing pipeline};
+\node[b] (chk) at (\xe,-44) {Compatibility and sufficiency checks};
+\node[c] (dkti) at (\xa,-64) {\textbf{DKT inference}\\conditional};
+\node[b] (prof) at (\xb,-64) {\textbf{Technical skill profiling}};
+\node[b] (gap) at (\xc,-64) {\textbf{Skill gap analysis}};
+\node[b] (esco) at (\xd,-64) {\textbf{ESCO v1.2}\\skill knowledge};
+\node[b] (top) at (\xb,-84) {\textbf{Top 5 students}\\for HOD review};
+\node[b] (rank) at (\xc,-84) {\textbf{Weighted ranking}};
+\node[b] (sem) at (\xd,-84) {\textbf{Semantic matching}\\Sentence-BERT};
+\node[b] (elig) at (\xe,-84) {\textbf{Eligibility filtering}};
+% ===== Backend
+\node[t] at (1.5,-97) {BACKEND};
+\node[b, text width=52.4mm] (api) at (31.5,-107) {\textbf{FastAPI REST services}\\JWT, role-based access, upload validation};
+\node[b, text width=23.4mm] (orm) at (\xc,-107) {SQLAlchemy ORM};
+\node[b, text width=52.4mm] (db) at (118.5,-107) {\textbf{PostgreSQL application records}\\marks, responses, evidence, role criteria};
+% ===== Frontend
+\node[t] at (1.5,-120) {FRONTEND};
+\node[b, text width=139.4mm, minimum height=7.5mm] (react) at (\xc,-127) {\textbf{React.js web application}};
+\foreach \n/\x/\l in {sd/31.5/Student,fd/75/Faculty,hd/118.5/HOD}
+  \node[b, text width=36mm, minimum height=7.5mm] (\n) at (\x,-140) {\textbf{\l{} dashboard}};
+% ===== bands
+\begin{scope}[on background layer]
+\draw[rounded corners=4pt, dashed, thick, fill=gray!4] (0,13) rectangle (150,-24.5);
+\draw[rounded corners=4pt, thick, fill=gray!10] (0,-27) rectangle (150,-92);
+\draw[rounded corners=4pt, thick, fill=gray!4] (0,-94) rectangle (150,-115);
+\draw[rounded corners=4pt, thick, fill=gray!4] (0,-117) rectangle (150,-151);
+\end{scope}
+% ===== offline flow
+\draw[arr] (oulad)--(pre); \draw[arr] (pre)--(mod); \draw[arr] (mod)--(eval); \draw[arr] (eval)--(store);
+\draw[darr] (prog)--(dktt); \draw[darr] (dktt)--(dktv);
+% store -> online
+\draw[arr] (store.south) -- (\xe,-34.5) -| (sp.north);
+\draw[arr] (\xd,-34.5) -| (risk.north);
+\node[n, anchor=west] at (76.5,-31.8) {models};
+\node[n, anchor=east] at (131.5,-31.8) {fitted pipeline};
+\draw[darr] (dktv.west) -- (2,-17) -- (2,-64) -- (dkti.west);
+% academic
+\draw[arr] (chk)--(sp); \draw[arr] (sp)--(risk); \draw[arr] (risk)--(xai); \draw[arr] (xai)--(cf);
+% records trunk
+\draw[arr] (147.8,0|-db.north) ++(-5.8,0) -- ++(0,5.2) -| (147.8,-44) -- (chk.east);
+\draw[arr] (147.8,-84) -- (elig.east);
+\draw[arr] (147.8,-54) -| (gap.north); \draw[arr] (\xc,-54) -| (prof.north); \draw[darr] (\xb,-54) -| (dkti.north);
+\node[n, anchor=south] at (126,-54) {application records};
+% skill
+\draw[darr] (dkti)--(prof); \draw[arr] (prof)--(gap); \draw[arr] (esco)--(gap);
+\draw[arr] (prof.south) -- (\xb,-74) -| (sem.north);
+\node[n, anchor=south] at (89.5,-74) {assessed skill evidence};
+% placement
+\draw[arr] (elig)--(sem); \draw[arr] (sem)--(rank); \draw[arr] (rank)--(top);
+% backend / frontend
+\draw[arr,<->] (24,-92) -- (24,0|-api.north);
+\node[n, anchor=west] at (25.5,-96.9) {requests and results};
+\draw[arr,<->] (api)--(orm); \draw[arr,<->] (orm)--(db);
+\draw[arr,<->] (24,0|-api.south) -- (24,0|-react.north);
+\foreach \n in {sd,fd,hd} \draw[arr,<->] (\n.north|-react.south) -- (\n.north);
+\node[n] at (\xc,-147.7) {Dashed: conditional DKT components; all other modules shown are core.};
+\end{tikzpicture}
+\end{document}

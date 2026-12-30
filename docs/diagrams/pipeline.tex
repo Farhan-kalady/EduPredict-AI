@@ -1,0 +1,74 @@
+\documentclass[border=1pt]{standalone}
+\input{diagstyle}
+\begin{document}
+% Drawn at final print size (1:1), so the text prints at 8.5 pt.
+\begin{tikzpicture}[x=1mm,y=1mm]
+\tikzset{b/.style={blk, font=\fontsize{8.5}{9.8}\selectfont, text width=30.5mm, minimum height=12.5mm, inner sep=1.2pt},
+  s/.style={b, font=\fontsize{8}{9.4}\selectfont, text width=23.6mm},
+  c/.style={b, dashed}, t/.style={font=\fontsize{8.5}{10}\selectfont\bfseries, anchor=west},
+  n/.style={font=\fontsize{7.5}{8.6}\selectfont\itshape, align=center}}
+\def\xa{18.5}\def\xb{56}\def\xc{93.5}\def\xd{131}
+% ===== A1 offline
+\node[t] at (1.5,10) {A1. ACADEMIC PATH: OFFLINE TRAINING};
+\node[b] (oulad) at (\xa,0) {\textbf{OULAD}\\7 linked CSV files};
+\node[b] (prep) at (\xb,0) {\textbf{Preprocessing}\\join, clean, encode};
+\node[b] (feat) at (\xc,0) {\textbf{Feature engineering}\\weeks 5, 10, 15};
+\node[b] (split) at (\xd,0) {\textbf{Grouped split}\\70:15:15 by student};
+\node[b, text width=68mm] (train) at (37.25,-19) {\textbf{Model training:} baselines (LR, RF, XGBoost, MLP, LSTM, GRU); hybrid (Bi-LSTM + attention + MLP); forecasting (LSTM, GRU)};
+\node[b] (eval) at (\xc,-19) {\textbf{Evaluation}\\metrics, ablation, seeds};
+\node[b] (store) at (\xd,-19) {\textbf{Validated model store}};
+% ===== A2 online
+\node[t] at (1.5,-33) {A2. ACADEMIC PATH: ONLINE INFERENCE};
+\node[b] (up) at (\xa,-43) {\textbf{Faculty data upload}\\Excel/CSV template};
+\node[b] (pg) at (\xb,-43) {\textbf{PostgreSQL}\\validated records};
+\node[b] (chk) at (\xc,-43) {\textbf{Compatibility and sufficiency checks}\\fail: no prediction};
+\node[b] (sp) at (\xd,-43) {\textbf{Saved preprocessing pipeline}};
+\node[b] (inf) at (\xd,-62) {\textbf{Validated model inference}};
+\node[b] (risk) at (\xc,-62) {\textbf{Academic risk prediction and forecasting}};
+\node[b] (xai) at (\xb,-62) {\textbf{Explainable AI and counterfactual recommendations}};
+\node[b] (dash) at (\xa,-62) {\textbf{Dashboards}\\Student, Faculty, HOD};
+% ===== B skill
+\node[t] at (1.5,-76) {B. SKILL PATH};
+\node[b] (fa) at (\xa,-86) {\textbf{Faculty-created assessments}\\quizzes, coding tests};
+\node[b] (resp) at (\xb,-86) {\textbf{Student response data}\\topic-tagged answers};
+\node[b] (prof) at (\xc,-86) {\textbf{Skill profiling}\\topic scores, verified evidence};
+\node[b] (gap) at (\xd,-86) {\textbf{Skill gap analysis}\\learning suggestions};
+\node[c] (pd) at (\xa,-108) {\textbf{Public programming data}\\CodeWorkout};
+\node[c] (dt) at (\xb,-108) {\textbf{DKT training and validation}\\offline, separate};
+\node[c] (di) at (\xc,-108) {\textbf{Conditional DKT inference}};
+\node[b] (esco) at (\xd,-108) {\textbf{ESCO}\\skill knowledge base};
+% ===== C placement
+\node[t] at (1.5,-122) {C. PLACEMENT PATH};
+\node[s] (req) at (15,-134) {\textbf{Job role criteria}\\entered by HOD};
+\node[s] (elig) at (45,-134) {\textbf{Eligibility filtering}};
+\node[s] (sem) at (75,-134) {\textbf{Sentence-BERT matching}};
+\node[s] (rank) at (105,-134) {\textbf{Weighted ranking}};
+\node[s] (top) at (135,-134) {\textbf{Top 5 students}\\HOD review};
+% ===== bands
+\begin{scope}[on background layer]
+\draw[rounded corners=4pt, dashed, thick, fill=gray!4] (0,13.5) rectangle (150,-27.5);
+\draw[rounded corners=4pt, thick, fill=gray!10] (0,-29.5) rectangle (150,-70.5);
+\draw[rounded corners=4pt, thick, fill=gray!4] (0,-72.5) rectangle (150,-116.5);
+\draw[rounded corners=4pt, thick, fill=gray!10] (0,-118.5) rectangle (150,-142);
+\end{scope}
+% ===== arrows
+\draw[arr] (oulad)--(prep); \draw[arr] (prep)--(feat); \draw[arr] (feat)--(split);
+\draw[arr] (split.south) -- ++(0,-3.2) -| (train.north);
+\draw[arr] (train)--(eval); \draw[arr] (eval)--(store);
+\draw[arr] (store)--(sp);
+\draw[arr] (store.east) -- (148.4,-19) |- (inf.east);
+\node[n, anchor=east] at (130,-32) {fitted pipeline};
+\node[n, anchor=east] at (147.6,-32) {models};
+\draw[arr] (up)--(pg); \draw[arr] (pg)--(chk); \draw[arr] (chk)--(sp); \draw[arr] (sp)--(inf);
+\draw[arr] (inf)--(risk); \draw[arr] (risk)--(xai); \draw[arr] (xai)--(dash);
+\draw[arr] (fa)--(resp); \draw[arr] (resp)--(prof); \draw[arr] (prof)--(gap); \draw[arr] (esco)--(gap);
+\draw[darr] (pd)--(dt); \draw[darr] (dt)--(di);
+\node[n] at (74.75,-99.4) {responses};
+\draw[darr] (resp.south) -- (\xb,-97) -| ([xshift=-7mm]di.north);
+\draw[darr] ([xshift=7mm]di.north) -- ([xshift=7mm]prof.south);
+\draw[arr] (112.25,-86) -- (112.25,-124.5) -| (sem.north);
+\draw[arr] (75,-124.5) -| (elig.north);
+\node[n, anchor=south] at (94,-124.2) {skill profile};
+\draw[arr] (req)--(elig); \draw[arr] (elig)--(sem); \draw[arr] (sem)--(rank); \draw[arr] (rank)--(top);
+\end{tikzpicture}
+\end{document}
