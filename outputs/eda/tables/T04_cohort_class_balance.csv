@@ -1,0 +1,4 @@
+cohort,Distinction,Pass,Fail,Withdrawn,records,at_risk_pct
+"All records, Withdrawn separate",3024,12361,7052,10156,32593,21.64
+Primary cohort (Withdrawn removed),3024,12361,7052,0,22437,31.43
+If Withdrawn counted as at risk,3024,12361,7052,10156,32593,52.8

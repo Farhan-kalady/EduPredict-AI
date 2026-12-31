@@ -1,0 +1,24 @@
+attribute,group,records,fail_pct
+gender,F,10232,30.3
+gender,M,12205,32.4
+age_band,0-35,15563,33.6
+age_band,35-55,6712,26.7
+age_band,55<=,162,17.9
+imd_band,0-10%,2080,44.0
+imd_band,10-20,2270,40.2
+imd_band,20-30%,2333,36.2
+imd_band,30-40%,2444,32.1
+imd_band,40-50%,2214,31.5
+imd_band,50-60%,2225,31.5
+imd_band,60-70%,2046,26.3
+imd_band,70-80%,2082,28.8
+imd_band,80-90%,1988,24.9
+imd_band,90-100%,1880,22.4
+imd_band,Missing,875,16.6
+disability,N,20518,30.9
+disability,Y,1919,37.1
+highest_education,A Level or Equivalent,10015,27.0
+highest_education,HE Qualification,3447,22.9
+highest_education,Lower Than A Level,8538,40.1
+highest_education,No Formal quals,198,48.0
+highest_education,Post Graduate Qualification,239,14.2

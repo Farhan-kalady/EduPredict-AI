@@ -3,9 +3,14 @@
 /*
 !/.gitignore
 !/README.md
+!/requirements-eda.txt
 !/docs/
+!/ml/
+!/outputs/
+/outputs/*
+!/outputs/eda/
+/outputs/eda/cache/
 
-# To publish application code later, add for example: !/backend/  !/frontend/  !/ml/
 .env*
 __pycache__/
 *.aux

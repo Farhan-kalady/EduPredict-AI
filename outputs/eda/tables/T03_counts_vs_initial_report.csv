@@ -1,0 +1,17 @@
+item,local_value,initial_report,match
+unique students,28785,28785,yes
+student-module records,32593,32593,yes
+modules,7,7,yes
+module presentations,22,22,yes
+students with more than one registration,3538,3538,yes
+records with previous attempts,4172,,not stated
+outcome Distinction,3024,3024,yes
+outcome Pass,12361,12361,yes
+outcome Fail,7052,7052,yes
+outcome Withdrawn,10156,10156,yes
+"primary cohort (Pass, Distinction, Fail)",22437,22437,yes
+lower risk,15385,,not stated
+at risk,7052,,not stated
+VLE activity types,20,20,yes
+first VLE day,-25,-25,yes
+last VLE day,269,269,yes

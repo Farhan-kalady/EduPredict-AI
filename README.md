@@ -2,7 +2,7 @@
 
 An Explainable Deep Learning-Based Student Academic Analytics, Skill Assessment and Intelligent Placement Recommendation System.
 
-MCA main project. **Status: planning and design. No application code or experimental results have been published yet.**
+MCA main project. **Status: exploratory analysis of the OULAD dataset is complete. Preprocessing, models and the application have not been started.**
 
 ## What it will do
 
@@ -34,6 +34,32 @@ PyTorch, Scikit-learn, XGBoost, Captum, SHAP, DiCE, Sentence Transformers, FastA
 ## Dataset
 
 The Open University Learning Analytics Dataset (OULAD) is not stored here because of its size. Download it from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/349) and place the CSV files in `Dataset/OULAD/`.
+
+## Exploratory data analysis
+
+| Result | Value |
+|---|---:|
+| Student-module records | 32,593 |
+| Unique students | 28,785 |
+| Pass / Distinction | 12,361 / 3,024 |
+| Fail | 7,052 |
+| Withdrawn | 10,156 |
+| At-risk share without Withdrawn (22,437 records) | 31.43% |
+
+![Weekly clicks by outcome](outputs/eda/figures/F03_weekly_vle_by_outcome.png)
+
+- [Findings](outputs/eda/EDA_Findings.md)
+- [Executed notebook](outputs/eda/EDA.ipynb)
+- [Tables](outputs/eda/tables) and [figures](outputs/eda/figures)
+
+To run it again, with the dataset in `Dataset/OULAD/`:
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-eda.txt
+.venv/Scripts/python -m ml.eda
+.venv/Scripts/python -m ml.eda_report
+```
 
 ## Responsible use
 

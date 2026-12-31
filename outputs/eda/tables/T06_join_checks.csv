@@ -1,0 +1,12 @@
+join,keys,left_keys,unmatched,expected_cardinality,reading
+studentInfo to studentRegistration,code_module+code_presentation+id_student,32593,0,1:1,Complete if 0
+studentInfo to courses,code_module+code_presentation,22,0,m:1,Complete if 0
+assessments to courses,code_module+code_presentation,22,0,m:1,Complete if 0
+studentAssessment to assessments,id_assessment,188,0,m:1,Complete if 0
+score rows to studentInfo,code_module+code_presentation+id_student,25843,0,m:1,Complete if 0
+studentVle to studentInfo,code_module+code_presentation+id_student,29228,0,m:1,Complete if 0
+studentVle to vle,id_site,6268,0,m:1,Complete if 0
+studentInfo with no VLE activity,code_module+code_presentation+id_student,32593,3365,1:0..m,Expected: enrolled but never clicked. Treated as zero activity
+studentInfo with no score,code_module+code_presentation+id_student,32593,6750,1:0..m,Expected: submitted no assessment
+assessments with no submission,id_assessment,206,18,1:0..m,Expected: exams without published scores
+vle sites never used,id_site,6364,96,1:0..m,Expected: unused resources
